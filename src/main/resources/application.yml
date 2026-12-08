@@ -1,9 +1,27 @@
+
 server:
   port: 8086
 
 spring:
   application:
     name: campuslab-ms-kafka-admin
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:19092}
+
+    consumer:
+      group-id: campuslab-kafka-admin-stream-viewer-v1
+
+      auto-offset-reset: latest
+
+      enable-auto-commit: true
+
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+    listener:
+      missing-topics-fatal: false
 
 campuslab:
   kafka:

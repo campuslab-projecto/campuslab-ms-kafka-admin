@@ -2,6 +2,7 @@
 package cl.duoc.campuslab.controller;
 
 import cl.duoc.campuslab.service.KafkaAdminService;
+import cl.duoc.campuslab.service.KafkaLagService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -12,11 +13,14 @@ import java.util.Map;
 public class KafkaAdminController {
 
     private final KafkaAdminService kafkaAdminService;
+    private final KafkaLagService kafkaLagService;
 
     public KafkaAdminController(
-            KafkaAdminService kafkaAdminService) {
+            KafkaAdminService kafkaAdminService,
+            KafkaLagService kafkaLagService) {
 
         this.kafkaAdminService = kafkaAdminService;
+        this.kafkaLagService = kafkaLagService;
     }
 
     // ==========================================
@@ -59,5 +63,17 @@ public class KafkaAdminController {
             throws Exception {
 
         return kafkaAdminService.getDltOffsets();
+    }
+
+    // ==========================================
+    // 5. MONITOREAR LAG DE CONSUMIDORES
+    // ==========================================
+
+    @GetMapping("/groups/{groupId}/lag")
+    public Map<String, Object> getConsumerLag(
+            @PathVariable String groupId
+    ) throws Exception {
+
+        return kafkaLagService.obtenerLag(groupId);
     }
 }
