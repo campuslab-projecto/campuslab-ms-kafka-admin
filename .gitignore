@@ -4,3 +4,14 @@ target/
 *.log
 .env
 *.jar
+
+# Archivos que no deben subirse
+*.tar
+*.bak
+*.bak-*
+target/
+*.pem
+.env
+.env.*
+node_modules/
+
